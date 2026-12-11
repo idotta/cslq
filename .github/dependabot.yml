@@ -3,7 +3,7 @@ updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: monthly
+      interval: weekly
     groups:
       actions:
         patterns: ["*"]
@@ -16,9 +16,9 @@ updates:
       - /src/Cslq
       - /tests/Cslq.Tests
     schedule:
-      interval: monthly
+      interval: weekly
     groups:
       nuget:
-        patterns: ["*"]
+        update-types: [minor, patch]
     ignore:
       - dependency-name: roslyn-language-server
