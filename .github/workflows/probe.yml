@@ -50,9 +50,9 @@ jobs:
       - run: ./probes/run.sh
 
       # windows-latest (image 20261207) no longer has unzip on Git Bash's PATH, and pack-smoke.sh
-      # reads the packed nupkg with it.
+      # reads the packed nupkg with it. Pinned: release.yml runs this in the job that packs what ships.
       - if: runner.os == 'Windows'
-        run: choco install unzip --no-progress -y
+        run: choco install unzip --version=6.0.0.20250209 --no-progress -y
 
       # After the gate, which is what restores fixture/ and builds fixture/Gen. It packs the
       # pointer, this runner's RID and the `any` fallback, installs the result and runs it: a
